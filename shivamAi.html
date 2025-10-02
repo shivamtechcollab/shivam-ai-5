@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivam AI 5</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      background: #fff;
+      width: 400px;
+      height: 600px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: #6c2bd9;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #f7f9fc;
+    }
+    .message {
+      margin: 10px 0;
+      padding: 12px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      word-wrap: break-word;
+      font-size: 15px;
+    }
+    .user {
+      background: #0078ff;
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 0;
+    }
+    .bot {
+      background: #e4e6eb;
+      color: #333;
+      margin-right: auto;
+      border-bottom-left-radius: 0;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      outline: none;
+      font-size: 15px;
+      background: #f1f1f1;
+    }
+    .chat-input button {
+      margin-left: 10px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 25px;
+      background: #6c2bd9;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    .chat-input button:hover {
+      background: #4a148c;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🤖 Shivam AI 5</div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="अपना संदेश लिखें...">
+      <button onclick="sendMessage()">भेजें</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.innerText = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      addMessage(userText, "user");
+      input.value = "";
+
+      // लोडिंग दिखाएँ
+      const loading = document.createElement("div");
+      loading.classList.add("message", "bot");
+      loading.innerText = "🤔 Shivam AI 5 सोच रहा है...";
+      chatBox.appendChild(loading);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const response = await fetch("http://localhost:5000/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: userText })
+        });
+
+        const data = await response.json();
+        chatBox.removeChild(loading);
+        addMessage("🟣 Shivam AI 5: " + data.reply, "bot");
+      } catch (error) {
+        chatBox.removeChild(loading);
+        addMessage("❌ त्रुटि: सर्वर से कनेक्ट नहीं हो पाया।", "bot");
+      }
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>
